@@ -1,0 +1,120 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=0.58in]{geometry}
+\usepackage{url}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[unicode, draft=false]{hyperref}
+\usepackage{fontawesome5}
+
+\definecolor{linkcolour}{rgb}{0,0.2,0.6}
+\hypersetup{colorlinks,breaklinks,urlcolor=linkcolour,linkcolor=linkcolour}
+
+% Section headers: tight, clean rule underneath
+\titleformat{\section}{\large\scshape\bfseries\raggedright}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{9pt}{4pt}
+
+% Tighter job/project environment without tabularx padding
+\newenvironment{joblong}[2]
+    {
+    \vspace{2pt}
+    \noindent\textbf{#1} \hfill \textit{#2}
+    \begin{itemize}[nosep, leftmargin=1.1em, itemsep=2.5pt, topsep=2pt, label=--]
+    }
+    {
+    \end{itemize}
+    }
+
+\begin{document}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+%----------------------------------------------------------------------------------------
+%	HEADER
+%----------------------------------------------------------------------------------------
+\begin{center}
+    {\Huge\bfseries Ryan Duncan McRae} \\[5pt]
+    \small
+    \href{https://github.com/Ryan-McRae}{\faGithub\ github.com/Ryan-McRae} \ $|$ \ 
+    \href{https://www.linkedin.com/in/ryanmcrae90210}{\faLinkedin\ linkedin.com/in/ryanmcrae90210} \ $|$ \ 
+    \href{mailto:ryanmcrae365@gmail.com}{\faEnvelope\ ryanmcrae365@gmail.com} \ $|$ \ 
+    \href{tel:+27837750711}{\faMobile\ 083-775-0711}
+\end{center}
+\vspace{-4pt}
+
+%----------------------------------------------------------------------------------------
+%	PROFILE
+%----------------------------------------------------------------------------------------
+\section{Profile}
+Electrical and Electronic Engineering graduate working as a Junior Software Engineer at Flightec Inventions. Experienced in building high-throughput Python data pipelines, statistical quality-control workflows, spatial geometry algorithms, and interactive visualization platforms for multi-million-row sensor and survey datasets. Focused on Data Engineering, Applied Machine Learning, and Statistical Modeling.
+
+%----------------------------------------------------------------------------------------
+%	WORK EXPERIENCE
+%----------------------------------------------------------------------------------------
+\section{Work Experience}
+
+\begin{joblong}{Flightec Inventions — Junior Software Engineer}{May 2026 -- Present}
+\item \textbf{Unified Multi-Sensor Analytics Dashboard:} Architected and deployed a production modular GUI platform (\textbf{Panel, HoloViews, Bokeh, Polars}) supporting field pilots and operations teams across data exploration, statistical profiling (mean, variance, distributions), filtering/query building, and Welch power spectral density (\textbf{SciPy}) analysis on 18M+ row time-series datasets, leveraging agentic coding workflows (\textbf{Google Antigravity, Claude Code CLI}) to accelerate front-end UI iteration.
+\item \textbf{EXIF \& Metadata Extraction Pipeline:} Built and packaged a Python application (\textbf{Panel/HoloViz, \texttt{pyproject.toml}/\texttt{setuptools}}) that extracts and validates EXIF/DJI metadata from 10,000+ survey images per mission into structured CSVs, flagging optical/configuration anomalies and reducing re-flight turnaround delays by up to 2 days.
+\item \textbf{Combined Base-Station \& Magnetometer Block Analysis:} Developed an automated data fusion and quality-assessment pipeline that aligns asynchronous, multi-rate base-station and UAV magnetic sensor time series to detect diurnal drift, geomagnetic storms, and sensor anomalies with human-in-the-loop review.
+\item \textbf{3D Spatial Line-Geometry Extraction (``Line Cutter''):} Refactored legacy Pandas filtering into \textbf{Polars} and engineered a 3D spatial nearest-neighbor segmentation pipeline (\textbf{Shapely}, flight-plan geometry, elevation $Z$-axis) to isolate valid survey flight lines from non-survey transit data.
+\item \textbf{Metashape Tie-Point \& Photogrammetry QA Pipeline:} Built a standalone Python tie-point extractor and statistical distribution analyzer for \textbf{Agisoft Metashape} projects, evaluating reconstruction uncertainty, reprojection error, and image coverage per flight and per day so pilots can independently validate photogrammetric outputs.
+\item \textbf{Cryptographic Machine-Locked Licensing (DRM):} Implemented an offline hardware-fingerprinting and public/private-key license verification system (SHA hashing, signed JSON licenses) actively used to lock production desktop tools to authorized field and operations machines.
+\end{joblong}
+
+\vspace{3pt}
+
+\begin{joblong}{AutonoSky — Engineering Intern}{Aug 2025 -- Jan 2026}
+\item Built a real-time UAV fleet monitoring map and Ground Control Station (GCS) UI using \textbf{React, TypeScript, and WebSockets} streaming live MAVLink telemetry and mission waypoint progress.
+\item Designed a custom flight controller PCB for UAV platforms, wrote low-level firmware, and maintained collaborative \textbf{Git/Bitbucket} pull-request workflows.
+\end{joblong}
+
+%----------------------------------------------------------------------------------------
+%	PROJECTS
+%----------------------------------------------------------------------------------------
+\section{Projects}
+
+\begin{joblong}{Applied Machine Learning \& Statistical Modeling \textnormal{| \href{https://github.com/Ryan-McRae}{GitHub}}}{2026}
+\item Built end-to-end machine learning pipelines on real-world tabular and RF/signal fault-detection datasets (\textbf{Scikit-learn, Pandas, NumPy, SciPy}), emphasizing feature engineering, strict leakage-free train/validation/test splitting, and statistical evaluation.
+\end{joblong}
+
+\vspace{2pt}
+
+\begin{joblong}{Electromagnetic Suspension System (Undergraduate Thesis) \textnormal{| \href{https://github.com/Ryan-McRae/Final_Year_Thesis.git}{GitHub}}}{2025}
+\item Designed, built, and tested a digitally controlled magnetic levitation system; used \textbf{Lua} scripting in \textbf{FEMM} for magnetic force simulation and control performance analysis (\textbf{85\% Distinction}, supervised by Dr.\ Johan Beukes).
+\end{joblong}
+
+%----------------------------------------------------------------------------------------
+%	EDUCATION
+%----------------------------------------------------------------------------------------
+\section{Education}
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+\textbf{Stellenbosch University} — BEng in Electrical and Electronic Engineering (64\%) & 2021 -- 2025 \\
+\textbf{MITx (edX)} — \textit{Probability: The Science of Uncertainty and Data} (plus independent Stochastic Probability study) & In progress \\
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+%	TECHNICAL SKILLS
+%----------------------------------------------------------------------------------------
+\section{Technical Skills}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\textbf{Languages \& Databases:} & Python, PostgreSQL, C \\
+\textbf{Data Engineering \& Processing:} & Polars, Parquet, Pandas, NumPy, SciPy, Shapely, Agisoft Metashape \\
+\textbf{ML, Visualization \& Tooling:} & Scikit-learn, Panel, HoloViews, Bokeh, Git, Bitbucket, \texttt{pyproject.toml} / \texttt{setuptools}, Google Antigravity, Claude Code CLI \\
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+%	ACTIVITIES & INTERESTS
+%----------------------------------------------------------------------------------------
+\section{Activities \& Interests}
+\begin{itemize}[nosep, leftmargin=1.1em, itemsep=2.5pt, label=--]
+\item \textbf{Leadership:} Engineering Mathematics university peer mentor; former Head of Learner Representative Council and 1st-team soccer captain.
+\item \textbf{Interests:} Financial derivatives and equity investing, quantitative market analysis, 5-a-side soccer, hiking, running, and learning Italian.
+\end{itemize}
+
+\end{document}
